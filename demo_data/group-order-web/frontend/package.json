@@ -1,0 +1,15 @@
+{
+  "name": "group-order-frontend",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build"
+  },
+  "dependencies": {
+    "@angular/core": "^18.2.0",
+    "@angular/common": "^18.2.0",
+    "primeng": "^18.0.0",
+    "primeflex": "^3.3.1",
+    "primeicons": "^7.0.0"
+  }
+}
