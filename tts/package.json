@@ -1,0 +1,13 @@
+{
+  "name": "video-narration-tts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dry-run": "node generate-narration.mjs --dry-run",
+    "generate": "node generate-narration.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0"
+  }
+}
