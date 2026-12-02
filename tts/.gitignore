@@ -2,4 +2,6 @@ node_modules/
 .env
 *.wav
 *.mp3
+!output/*.mp3
 *service-account*.json
+*-client-*.json
