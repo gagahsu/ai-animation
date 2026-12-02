@@ -41,7 +41,7 @@
 2. 在 `tts/` 目錄下，將 [tts/.env.example](tts/.env.example) 複製為 `tts/.env`，並填入以下內容：
    ```env
    GOOGLE_CLOUD_PROJECT=你的專案ID
-   GOOGLE_CLOUD_LOCATION=us-central1
+   GOOGLE_CLOUD_LOCATION=global
    GOOGLE_APPLICATION_CREDENTIALS=C:\Users\你的使用者名稱\keys\vertex-tts.json
    TTS_MODEL=gemini-3.8-flash-tts
    VOICE_NAME=Kore

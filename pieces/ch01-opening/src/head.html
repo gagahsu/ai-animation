@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小晴的 90 天全端大冒險 — Ch 1 開場動畫</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0910; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; display: block; cursor: pointer; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  CH01 OPENING — 16:9 (1920x1080), 74.5s @ 120 BPM, 24fps.
+//  16-bit RPG Pixel Art (320x180 internal grid, 6px per pixel) + Xiaoqing portrait box + RPG dialogue captions.
+//  Build: node .agents/skills/animate/tools/build.mjs pieces/ch01-opening
+// =====================================================================
+const FPS = 24, W = 1920, H = 1080;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 74.5;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 60, bottom: 60, right: 60 };
+const HAND = '"Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif';
+const CX = 960;
+
+const ERA_LIST = [
+  [0.0,  15.1, () => scene01Opening()],
+  [15.1, 24.6, () => scene02Hero()],
+  [24.6, 35.8, () => scene03Quest()],
+  [35.8, 41.8, () => scene04Overview()],
+  [41.8, 49.4, () => scene05Frontend()],
+  [49.4, 58.2, () => scene06Backend()],
+  [58.2, 66.3, () => scene07Database()],
+  [66.3, 74.5, () => scene08PartyJoined()],
+];
+
+const SHOTS = [
+  ['opening',  0,  0.0, 15.1, 'RPG 開場標題與新手狀態卡'],
+  ['hero',     1, 15.1, 24.6, '勇者角色檔案：小晴登場'],
+  ['quest',    2, 24.6, 35.8, '主線任務：90 天 Demo Day 手搖飲系統'],
+  ['overview', 3, 35.8, 41.8, '世界觀解密：全端就像開一間店（三層架構）'],
+  ['frontend', 4, 41.8, 49.4, '第一層：前端 Angular（店面與點餐櫃檯）'],
+  ['backend',  5, 49.4, 58.2, '第二層：後端 Spring Boot（廚房與店長大腦）'],
+  ['database', 6, 58.2, 66.3, '第三層：資料庫 MySQL（倉庫與帳本）'],
+  ['party',    7, 66.3, 74.5, '最強隊友加入：Claude 24H 專屬家教'],
+];
+
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'narrated-rpg',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [15.1, 24.6, 35.8, 41.8, 49.4, 58.2, 66.3],
+  morphs: [],
+  cues: {
+    c1: 2.6, c2: 4.5, c3: 7.0, banner: 11.4,
+    heroIn: 15.1, panic: 22.8,
+    questIn: 24.6, feat1: 30.0, feat2: 32.6,
+    ovIn: 35.8, ov1: 37.8, ov2: 38.6, ov3: 39.4,
+    feIn: 41.8, beIn: 49.4, dbIn: 58.2,
+    partyIn: 66.3, claudeIn: 68.7,
+  },
+  acts: [
+    { name: '1 Intro',  role: 'setup',  t0:  0.0, t1: 24.6 },
+    { name: '2 Quest',  role: 'build',  t0: 24.6, t1: 41.8 },
+    { name: '3 Layers', role: 'reveal', t0: 41.8, t1: 66.3 },
+    { name: '4 Claude', role: 'gift',   t0: 66.3, t1: 74.5 },
+  ],
+  board: [
+    { t: 12.0, title: 'Ch 1 RPG 開場', sound: '8-bit 主旋律 + 標語提示音', next: '勇者檔案' },
+    { t: 18.0, title: '勇者檔案：小晴', sound: '狀態條掃頻 + 驚慌音', next: 'Demo Day 任務' },
+    { t: 31.0, title: '手搖飲揪團任務', sound: '任務和弦 + Coin Ding', next: '三層架構總覽' },
+    { t: 39.5, title: '全端三層架構', sound: '三連音展開', next: '前端 Angular' },
+    { t: 45.0, title: '1F 前端 Angular', sound: '櫃檯 Chime', next: '後端 Spring Boot' },
+    { t: 54.0, title: '2F 後端 Spring Boot', sound: '齒輪運作 Chime', next: '資料庫 MySQL' },
+    { t: 62.0, title: 'B1 資料庫 MySQL', sound: '帳本鎖定 Chime', next: 'Claude 入隊' },
+    { t: 71.0, title: 'Claude 24H 家教入隊', sound: 'RPG 組隊勝利 Fanfare', next: '進正片' },
+  ],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;

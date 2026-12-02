@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "animate": {
+      "source": "cth9191/animate",
+      "sourceType": "github",
+      "skillPath": "plugins/animate/skills/animate/SKILL.md",
+      "computedHash": "dd5546b89d4dfef3fd8b2fabc5dcdc6c032dece8e9c62b0a5db05ed70c9781f2"
+    }
+  }
+}

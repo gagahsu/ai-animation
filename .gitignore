@@ -1,0 +1,22 @@
+# Secrets & credentials (NEVER commit)
+.env
+tts/.env
+tts/*-client-*.json
+tts/*service-account*.json
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+
+# Regenerable animation render caches & frame sequences
+pieces/*/frames/
+pieces/*/frames-*/
+pieces/*/review/
+pieces/*/renders/*.wav
+opening-animation/.hyperframes/
+opening-animation/snapshots/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

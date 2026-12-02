@@ -1,0 +1,9 @@
+{
+  "name": "ch01-opening",
+  "title": "小晴的 90 天全端大冒險 — Ch 1 開場動畫",
+  "format": { "width": 1920, "height": 1080, "fps": 24, "bpm": 120, "duration": 74.5, "frames": 1788 },
+  "storyFormat": "narrated RPG journey (8 scenes, pixel art + portrait box)",
+  "style": "pixel",
+  "voice": { "file": "voice/voice.wav", "music": -14, "gain": 0 },
+  "review": { "safe": { "top": 60, "bottom": 60, "right": 60 }, "refs": {} }
+}
