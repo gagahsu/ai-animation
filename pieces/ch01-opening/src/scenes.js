@@ -158,6 +158,7 @@ function drawPixelWorldBG(accentColor = Q.purple) {
   pixText('LV01', 288, 6, Q.lime);
 }
 
+let TEACHER_FILE = null;
 // ---- Shared Bottom RPG Portrait + Dialogue Box (DEFER high-res overlay)
 function drawRPGDialogueOverlay(zoneLabel) {
   pixDefer(() => {
@@ -166,26 +167,44 @@ function drawRPGDialogueOverlay(zoneLabel) {
 
     // Bottom Portrait Frame (x=56, y=858, 196x196)
     rpgWindowScreen(56, 858, 196, 196, { bg: '#1b264d', edge: COL.gold });
-    let portraitFile = 'xiaoqing_intro.png';
-    let closeup = false;
-    if (TT >= 22.8 && TT < 24.8) { portraitFile = 'xiaoqing_panic.png'; closeup = true; }
-    else if (TT >= 24.8 && TT < 66.3) { portraitFile = 'xiaoqing_present.png'; }
-    else if (TT >= 66.3) { portraitFile = 'xiaoqing_aha.png'; closeup = true; }
+    // Narrator portrait: teacher 小鶴 (expression follows the narration beat)
+    const TEACHER_BEATS = [
+      [0.0, 4.4, 'teacher_intro_bust.png'],     // greeting wave
+      [4.4, 11.3, 'teacher_present_bust.png'],  // explaining
+      [11.3, 15.3, 'teacher_nod_bust.png'],     // 別慌！ reassure
+      [15.3, 20.1, 'teacher_present_bust.png'], // introducing 小晴
+      [20.1, 24.6, 'teacher_nod_bust.png'],     // empathy: 對寫程式一竅不通
+      [24.6, 35.8, 'teacher_present_bust.png'], // the Demo Day quest
+      [35.8, 41.8, 'teacher_point_bust.png'],   // key idea: 全端就像開一間店
+      [41.8, 66.3, 'teacher_present_bust.png'], // three layers
+      [66.3, 70.0, 'teacher_nod_bust.png'],     // Claude joins the party
+      [70.0, 99.0, 'teacher_intro_bust.png'],   // wave off into the main video
+    ];
+    const portraitFile = (TEACHER_BEATS.find(([a, b]) => TT >= a && TT < b) || TEACHER_BEATS[0])[2];
 
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(64, 866, 180, 152);
-    ctx.clip();
-    if (closeup) drawAsset(portraitFile, 48, 862, 212, 212, { fit: 'contain' });
-    else drawAsset(portraitFile, 64, 866, 180, 270, { fit: 'contain' });
-    ctx.restore();
+    // The face is drawn AFTER the screen post (scanlines + dithered vignette): the portrait sits in the
+    // bottom-left corner, where the vignette's Bayer dither would otherwise checker the face.
+    TEACHER_FILE = portraitFile;
+    if (!STYLE.__teacherPost) {
+      const origPost = STYLE.post;
+      STYLE.post = function () {
+        origPost.apply(this, arguments);
+        if (!TEACHER_FILE) return;
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.beginPath(); ctx.rect(64, 866, 180, 152); ctx.clip();
+        drawAsset(TEACHER_FILE, 64, 866, 180, 152, { fit: 'contain' });
+        ctx.restore();
+        TEACHER_FILE = null;
+      };
+      STYLE.__teacherPost = true;
+    }
 
     // Portrait nameplate bar
     withGrid(6, () => {
       prect(10, 169, 31, 6, COL.winDark);
       prect(10, 169, 31, 1, COL.gold);
     });
-    zhText('小晴 LV.1', 154, 1020, 20, COL.gold, { align: 'center', shadow: false });
+    zhText('小鶴 老師 LV.99', 154, 1027, 18, COL.gold, { align: 'center', shadow: false });
 
     // Right Dialogue Window (x=272, y=858, w=1592, h=196)
     rpgWindowScreen(272, 858, 1592, 196, { bg: COL.winDark, edge: COL.cream });
