@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小晴的 90 天全端挑戰 — Ch 4 五要素提問公式與四大省額度技巧</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0910; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; display: block; cursor: pointer; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  CH04 — 五要素提問公式與四大省額度技巧. 16:9 (1920x1080), 115.28s, 24fps, voice-led.
+//  Pixel RPG (320x180 internal grid, 6px per pixel) + teacher 小鶴 portrait box + RPG dialogue captions.
+//  Times come from faster-whisper on voice/voice.wav (lead 0.8s). Build: node tools/build.mjs pieces/ch04-prompt-formula
+// =====================================================================
+const FPS = 24, W = 1920, H = 1080;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 115.28;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 60, bottom: 60, right: 60 };
+const HAND = '"Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif';
+const CX = 960;
+
+const ERA_LIST = [
+  [0.0,   13.3,  () => scene01NewChat()],
+  [13.3,  59.8,  () => scene02Slip()],
+  [59.8,  68.4,  () => scene03Send()],
+  [68.4,  73.0,  () => scene04Inventory()],
+  [73.0,  84.0,  () => scene05Shield1()],
+  [84.0,  90.6,  () => scene06Shield2()],
+  [90.6,  102.0, () => scene07Shield3()],
+  [102.0, 112.9, () => scene08Shield4()],
+  [112.9, 115.28, () => scene09Equipped()],
+];
+
+const SHOTS = [
+  ['newchat',  0, 0.0,   13.3,  '側邊欄開新對話，舊訊息清空、任務分開'],
+  ['slip',     1, 13.3,  59.8,  '手搖飲點單單：五要素逐欄填寫蓋章'],
+  ['send',     2, 59.8,  68.4,  '送出：Claude 吐出安裝清單，同視窗追問'],
+  ['inventory',3, 68.4,  73.0,  '四格道具欄（空）：聊天鐵則'],
+  ['shield1',  4, 73.0,  84.0,  '護盾 1：一次說清楚'],
+  ['shield2',  5, 84.0,  90.6,  '護盾 2：單一對話不拖太長'],
+  ['shield3',  6, 90.6,  102.0, '護盾 3：中途不換模型（快取）'],
+  ['shield4',  7, 102.0, 112.9, '護盾 4：留意額度上限'],
+  ['equipped', 8, 112.9, 115.28,'ALL EQUIPPED'],
+];
+
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'narrated-rpg',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [13.3, 59.8, 68.4, 73.0, 84.0, 90.6, 102.0, 112.9],
+  morphs: [],
+  cues: {
+    newClick: 6.4, task1: 8.0, task2: 9.4, task3: 10.8,
+    slipIn: 13.3, aha: 14.0, mdDrag: 17.2, mdLand: 18.3,
+    n1: 22.0, n2: 23.2, n3: 24.3, n4: 25.3, n5: 26.2,
+    f1: 27.8, f1e: 32.8, f2: 33.5, f2e: 41.0, f3: 41.9, f3e: 46.8, f4: 47.8, f4e: 54.1, f5: 54.9, f5e: 59.4,
+    sendGo: 60.1, think: 61.4, out1: 63.0, out2: 63.7, out3: 64.4, ask: 64.9,
+    invIn: 68.8,
+    s1: 73.0, s2: 84.0, s3: 90.6, s4: 102.0, hitCache: 98.6, drain: 105.3, swordShine: 109.6,
+    quiet: 112.2, equip: 112.95,
+  },
+  acts: [
+    { name: '1 Setup',   role: 'build',   t0: 0.0,   t1: 27.4 },
+    { name: '2 Slip',    role: 'journey', t0: 27.4,  t1: 68.4 },
+    { name: '3 Shields', role: 'peak',    t0: 73.0,  t1: 112.2 },
+    { name: '4 Quiet',   role: 'silence', t0: 112.2, t1: 112.95 },
+    { name: '5 Equip',   role: 'gift',    t0: 112.95,t1: 115.28 },
+  ],
+  board: [
+    { t: 5.0,   title: '側邊欄開新對話', sound: '輕快 8-bit 低鼓', next: '點單單登場' },
+    { t: 19.0,  title: '五欄點單單登場', sound: '主旋律進入', next: '逐欄填寫' },
+    { t: 38.0,  title: '任務目標欄蓋章', sound: '蓋章音升調', next: '送出' },
+    { t: 63.8,  title: 'Claude 吐出安裝清單', sound: '清單 ding', next: '四格道具欄' },
+    { t: 70.5,  title: '四格道具欄（空）', sound: '樂器收斂', next: '護盾 1' },
+    { t: 80.0,  title: '護盾 1：一次說清楚', sound: '護盾重擊', next: '護盾 2' },
+    { t: 88.5,  title: '護盾 2：對話別拖長', sound: '護盾重擊', next: '護盾 3' },
+    { t: 99.5,  title: '護盾 3：快取碎裂', sound: '碎裂雜訊＋護盾', next: '護盾 4' },
+    { t: 109.0, title: '護盾 4：額度量表', sound: '量表下降掃頻', next: '全裝備' },
+    { t: 113.8, title: 'ALL EQUIPPED', sound: '全片最響一擊', next: '進 Ch 5' },
+  ],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;

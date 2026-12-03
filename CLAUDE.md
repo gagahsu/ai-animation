@@ -15,8 +15,9 @@
 
 腳本 → TTS 旁白 → 動畫插播 → 實機錄屏 → 剪輯字幕 → 課後互動手冊。完整清單與勾選狀態見 `全端教學影片企劃與製作清單.md`。
 
-- 已完成：腳本、角色與積木素材、示範假資料、動畫環境、29 段旁白、Ch 1 開場動畫（舊版，見下方「進行中」）。
-- 待製作：Ch 4、5、7、11、21 概念插播短片，Ch 22 成品短片與 9:16 直式版，實機錄屏、剪輯、互動手冊。
+- 已完成：腳本、角色與積木素材、示範假資料、動畫環境、29 段旁白、Ch 1 開場動畫（小鶴頭像版）、Ch 4 概念插播短片。
+- 待製作：Ch 5、7、11、21 概念插播短片，Ch 22 成品短片與 9:16 直式版，實機錄屏、剪輯、互動手冊。
+- 風格分配：Ch 4、21、22 用 pixel；Ch 5、7、11 用 isometric。
 - 建議先跑最小閉環，音檔優先於畫面：先有旁白音檔，再跑動畫。
 
 ## 角色
@@ -98,23 +99,11 @@ node tools/review.mjs pieces/<name>                # 量測檢查（字幕截斷
 - `.gitignore` 已排除憑證、`node_modules/`、動畫的 frames／review 快取。`tts/output/*.mp3` 與 `pieces/*/renders/*.mp4` 有納入追蹤，供跨電腦同步。
 - 只在使用者要求時才 commit 或 push。
 
-## 進行中：Ch 1 對話框頭像改為小鶴（交接）
+## 已完成的片段與經驗
 
-狀態：**已於 2026-12-03 重新渲染並 review**（74.50 秒、1788 幀、−14.4 LUFS），`renders/final.mp4`、`share.mp4` 為小鶴頭像新版；舊版備份為 `*_v1_xiaoqing.mp4`。數字見 `pieces/ch01-opening/LOG.md`。
-
-（以下為已完成的渲染步驟，留作紀錄）：
-
-```powershell
-Copy-Item pieces\ch01-opening\renders\final.mp4 pieces\ch01-opening\renders\final_v1_xiaoqing.mp4
-Copy-Item pieces\ch01-opening\renders\share.mp4 pieces\ch01-opening\renders\share_v1_xiaoqing.mp4
-node .agents\skills\animate\tools\export.mjs pieces/ch01-opening --share
-node .agents\skills\animate\tools\review.mjs pieces/ch01-opening
-```
-
-渲染後要檢查：長度約 74.5 秒、1788 幀、整合響度約 −14 LUFS；抽 2、13、23、38、68、72 秒的畫面確認小鶴表情切換與名牌、小晴驚慌（22.8 秒）與 aha（結尾）仍正常；把結果寫進 `pieces/ch01-opening/LOG.md`。
-
-待辦：
-- 刪除或移走 `pieces/ch01-opening/assets/teacher_*_head.png`（已不使用，會多嵌入約 0.8 MB；建置會嵌入 `assets/` 全部檔案）。
-- `pieces/ch01-opening/brief.md`、`BRIEF` 類文字仍寫「小晴頭像框」，渲染確認後改為「小鶴頭像框」。
-- 之後的概念插播短片（Ch 4、5、7、11、21）若有對話框，沿用同一套小鶴頭像與表情切換。
-- 這批改動尚未 commit（含 `CLAUDE.md`、新素材、`scenes.js`、`head.html`）。使用者要求時再 commit。
+- **Ch 1**（`pieces/ch01-opening/`）：2026-12-03 改為小鶴頭像後重新渲染並 review（74.50 秒、−14.4 LUFS），數字見該資料夾 `LOG.md`。
+- **Ch 4**（`pieces/ch04-prompt-formula/`）：115.28 秒（旁白 112.44 秒＋lead 0.8＋tail 2.4）、−14.1 LUFS，數字見 `LOG.md`。後續概念插播若有對話框，沿用同一套小鶴頭像與表情切換，做法可直接抄 Ch 4 的 `src/scenes.js`。
+- **畫面版型**：16:9 內容區底端不要超過約 816 px，對話框名牌標籤從 840 px 開始，否則會壓到內容。
+- **旁白字級對時（Windows）**：`tools/voice.mjs` 的字級對時寫死英文模型，且會呼叫 `python`，在這台電腦會落到 Microsoft Store 的空殼。中文旁白改用 `py` 直接跑 faster-whisper（`small`，`language='zh'`），輸出寫成 UTF-8 檔案（不要走主控台，編碼會亂）；只取時間，字幕文字用核准腳本（辨識文字有錯字）。
+- **review 的已知誤報**：旁白計時的片子，「剪點對拍」與「peak 段剪點率最高」不適用；逐字繪製的金色字幕分段（Claude、Checklist、LINE）會被「文字重疊」誤報。先目視畫面再判斷。
+- **review 抓不到的**：文字超出框。每支都要目視抽格確認。

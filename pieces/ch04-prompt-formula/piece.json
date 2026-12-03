@@ -1,0 +1,9 @@
+{
+  "name": "ch04-prompt-formula",
+  "title": "小晴的 90 天全端挑戰 — Ch 4 五要素提問公式與四大省額度技巧",
+  "format": { "width": 1920, "height": 1080, "fps": 24, "bpm": 120, "duration": 115.28, "frames": 2767 },
+  "storyFormat": "F3 catalogue x2 (5 order-slip fields, 4 shields), voice-led, pixel RPG + teacher portrait box",
+  "style": "pixel",
+  "voice": { "file": "voice/voice.wav", "music": -14, "gain": 0 },
+  "review": { "safe": { "top": 60, "bottom": 60, "right": 60 }, "refs": {} }
+}
