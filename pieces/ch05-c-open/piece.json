@@ -1,0 +1,1 @@
+{ "name": "ch05-c-open", "title": "Ch 5 C 段開頭：零散想法與資料不知怎麼傳（isometric 動畫）", "format": { "width": 1920, "height": 1080, "fps": 24, "bpm": 120, "duration": 17.1, "frames": 410 }, "storyFormat": "narrated beat, silent (08_ch06_screen 0-17.1s)", "style": "isometric", "review": { "safe": { "top": 60, "bottom": 60, "right": 60 }, "refs": {} } }

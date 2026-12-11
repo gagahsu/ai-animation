@@ -1,0 +1,8 @@
+{
+  "name": "ch05-b-open",
+  "title": "Ch 5 B 段開頭：側邊欄點建立專案（isometric 動畫）",
+  "format": { "width": 1920, "height": 1080, "fps": 24, "bpm": 120, "duration": 3.9, "frames": 94 },
+  "storyFormat": "single beat, silent (narration 07_ch05_screen 0-3.9s)",
+  "style": "isometric",
+  "review": { "safe": { "top": 60, "bottom": 60, "right": 60 }, "refs": {} }
+}

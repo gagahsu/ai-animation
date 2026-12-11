@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Ch 5 C 段兩個陷阱</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #e6e6ea; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+const FPS = 24, W = 1920, H = 1080;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 14.0;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 60, bottom: 60, right: 60 };
+const CX = 960;
+const ERA_LIST = [[0, DURATION, () => sceneTraps()]];
+const SHOTS = [['trap1', 0, 0.0, 5.7, '陷阱1：兩人同時下單，搶寫入、金額算錯'], ['trap2', 0, 5.7, 10.2, '陷阱2：均分金額四捨五入差 1 元'], ['fix', 0, 10.2, 14.0, '建議：Spring Boot 後端整數分帳']];
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'single-beat',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [], morphs: [],
+  cues: { tag1: 0.1, send: 1.2, hit: 2.5, bad: 4.3, tag2: 5.7, split: 6.4, plates: 7.8, miss: 9.2, tag3: 10.26, boot: 11.0, ints: 12.3, ok: 13.0 },
+  acts: [{ name: '1 Open', role: 'build', t0: 0, t1: DURATION }],
+  board: [{ t: 3.4, title: '同時下單', sound: '', next: '均分' }, { t: 9.6, title: '差 1 元', sound: '', next: '整數分帳' }, { t: 13.6, title: '整數分帳', sound: '', next: '回實機' }],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;

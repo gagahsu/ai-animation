@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Ch 5 C 段開頭</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #e6e6ea; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+const FPS = 24, W = 1920, H = 1080;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 17.1;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 60, bottom: 60, right: 60 };
+const CX = 960;
+const ERA_LIST = [[0, DURATION, () => sceneIdeas()]];
+const SHOTS = [["ideas", 0, 0.0, DURATION, "四張零散便利貼，資料不知怎麼從前端傳到後端"]];
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'single-beat',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [], morphs: [],
+  cues: { desk: 0.3, week: 0.6, n1: 4.84, n2: 6.16, n3: 7.66, n4: 9.82, scribble: 11.6, front: 15.12, back: 16.04, q: 16.3 },
+  acts: [{ name: '1 Open', role: 'build', t0: 0, t1: DURATION }],
+  board: [{ t: 3.0, title: '第二週', sound: '', next: '便利貼' }, { t: 10.5, title: '四張便利貼', sound: '', next: '亂線' }, { t: 16.8, title: '前端？後端？', sound: '', next: '接實機畫面' }],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;

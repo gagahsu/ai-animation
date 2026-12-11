@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Ch 5 C 段三層流程圖</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #e6e6ea; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+const FPS = 24, W = 1920, H = 1080;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 12.3;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 60, bottom: 60, right: 60 };
+const CX = 960;
+const ERA_LIST = [[0, DURATION, () => sceneFlow()]];
+const SHOTS = [['flow', 0, 0.0, 12.3, '三層流程圖：卡片出現、可點擊微調、旁邊加評論']];
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'single-beat',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [], morphs: [],
+  cues: { s1: 0.2, s2: 0.5, s3: 0.8, r1: 1.8, r2: 2.2, r3: 2.6, r4: 3.0, arrows: 3.5, click: 5.3, drag: 5.7, cmt: 8.6, bubble: 10.2 },
+  acts: [{ name: '1 Open', role: 'build', t0: 0, t1: DURATION }],
+  board: [{ t: 4.2, title: '流程圖出現', sound: '', next: '點擊' }, { t: 6.8, title: '點擊微調', sound: '', next: '評論' }, { t: 11.8, title: '加評論', sound: '', next: '接實機' }],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;

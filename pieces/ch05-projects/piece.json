@@ -1,0 +1,9 @@
+{
+  "name": "ch05-projects",
+  "title": "小晴的 90 天全端挑戰 — Ch 5 Projects 專案工作空間",
+  "format": { "width": 1920, "height": 1080, "fps": 24, "bpm": 120, "duration": 36.16, "frames": 868 },
+  "storyFormat": "F4 mission (重複搬家 → 專屬基地), voice-led, isometric line art + teacher portrait box",
+  "style": "isometric",
+  "voice": { "file": "voice/voice.wav", "music": -14, "gain": 0 },
+  "review": { "safe": { "top": 60, "bottom": 60, "right": 60 }, "refs": {} }
+}

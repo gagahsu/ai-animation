@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小晴的 90 天全端挑戰 — Ch 5 Projects 專案工作空間</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #e6e6ea; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  CH05 — Projects 專案工作空間. 16:9 (1920x1080), 36.16s, 24fps, voice-led, isometric line art.
+//  Times come from faster-whisper on the narration (voice/ch05_words.json, lead 0.8s).
+//  Build: node <skill>/tools/build.mjs pieces/ch05-projects
+// =====================================================================
+const FPS = 24, W = 1920, H = 1080;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 36.16;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 60, bottom: 60, right: 60 };
+const CX = 960;
+
+const ERA_LIST = [[0, DURATION, () => sceneAll()]];
+const SHOTS = [
+  ['calendar', 0, 0.0,   11.4, '90 天日曆平板升起，同一個手搖飲專題'],
+  ['windows',  0, 11.4,  15.8, '新對話視窗一塊接一塊，每次都要重傳講義'],
+  ['blocks',   0, 15.8,  23.5, '三塊積木每個視窗都要重新搬一次'],
+  ['quiet',    0, 23.5,  24.2, '靜默，視窗落下，白底'],
+  ['base',     0, 24.2,  27.9, '基地升起，文件與積木卡進槽位'],
+  ['glow',     0, 27.9,  36.16,'LED 亮起，小晴 aha，專屬基地'],
+];
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'narrated-iso',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [],
+  morphs: [],
+  cues: {
+    plates: 1.0, tiles: 1.6, day90: 4.6, mug: 8.3, calOut: 11.2,
+    w1: 12.0, w2: 13.3, w3: 14.6, doc1: 12.5, doc2: 13.8, doc3: 15.0,
+    again1: 15.8, again2: 16.4, angular: 18.04, spring: 19.52, mysql: 21.24, heavy: 22.5,
+    sink: 23.5, base: 24.2, docsIn: 25.0, blocksIn: 26.2, led: 27.86, aha: 27.95,
+  },
+  acts: [
+    { name: '1 Calendar', role: 'build',   t0: 0.0,  t1: 11.4 },
+    { name: '2 Repeat',   role: 'journey', t0: 11.4, t1: 23.5 },
+    { name: '3 Quiet',    role: 'silence', t0: 23.5, t1: 24.2 },
+    { name: '4 Base',     role: 'build',   t0: 24.2, t1: 27.86 },
+    { name: '5 Glow',     role: 'gift',    t0: 27.86, t1: 36.16 },
+  ],
+  board: [
+    { t: 5.5,   title: '90 天日曆', sound: '柔和 pad，單音 pluck', next: '手搖飲杯' },
+    { t: 10.0,  title: '同一個手搖飲專題', sound: '杯子落下', next: '新對話' },
+    { t: 14.5,  title: '視窗與講義', sound: '重複 pluck 音高下降', next: '三塊積木' },
+    { t: 21.8,  title: '每次重解釋', sound: 'pluck 變密', next: '靜默' },
+    { t: 26.0,  title: '基地升起', sound: '文件卡槽輕響', next: 'LED' },
+    { t: 28.8,  title: 'LED 亮、小晴 aha', sound: '最響一擊 chime', next: '定格' },
+    { t: 34.5,  title: '專屬基地', sound: '和弦收尾', next: '接實機畫面' },
+  ],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;

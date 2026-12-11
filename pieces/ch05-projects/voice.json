@@ -1,0 +1,1 @@
+{ "duration": 36.16, "lead": 0.8, "tail": 2.4, "lines": [ { "id": "ch05", "text": "ch05", "t0": 0.8, "t1": 33.76, "take": "voice/ch05.mp3", "words": [ { "w": "ch05", "t0": 0.8, "t1": 33.76, "est": true } ] } ] }

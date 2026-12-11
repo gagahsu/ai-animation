@@ -1,0 +1,1 @@
+{ "name": "ch05-flow", "title": "Ch 5 C 段：三層流程圖（isometric 重繪）", "format": { "width": 1920, "height": 1080, "fps": 24, "bpm": 120, "duration": 12.3, "frames": 296 }, "storyFormat": "narrated beats, silent (08_ch06_screen 71.3-85.3s)", "style": "isometric", "review": { "safe": { "top": 60, "bottom": 60, "right": 60 }, "refs": {} } }
